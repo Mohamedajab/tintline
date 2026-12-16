@@ -1,0 +1,29 @@
+[package]
+name = "tintline"
+version = "0.1.0"
+edition = "2021"
+description = "Chain terminal styles in Rust or colour shell output, with nested-style and multiline support"
+license = "MIT"
+repository = "https://github.com/Mohamedajab/tintline"
+readme = "README.md"
+keywords = ["terminal", "color", "ansi", "cli", "style"]
+categories = ["command-line-utilities", "command-line-interface", "value-formatting"]
+include = ["src/**", "tests/**", "Cargo.toml", "Cargo.lock", "README.md", "LICENSE"]
+
+[features]
+default = ["cli"]
+cli = ["dep:clap"]
+
+[[bin]]
+name = "tintline"
+required-features = ["cli"]
+
+[dependencies]
+clap = { version = "4.5", features = ["derive"], optional = true }
+
+[dev-dependencies]
+serde_json = "1"
+
+[profile.release]
+lto = "thin"
+strip = true
